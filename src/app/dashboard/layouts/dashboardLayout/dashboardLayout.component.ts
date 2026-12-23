@@ -3,11 +3,11 @@ import { Component } from '@angular/core';
 @Component({
   selector: 'app-dashboard-layout',
   imports: [],
-  templateUrl: './dashboardLayout.html',
+  templateUrl: './dashboardLayout.component.html',
   styles: `
   :host {
     display: block;
   }
   `,
 })
-export class DashboardLayout {}
+export class DashboardLayoutComponent {}
