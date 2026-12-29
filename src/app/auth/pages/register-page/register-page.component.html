@@ -31,7 +31,7 @@
                formControlName="email"
                >
         <span class="focus-input100"></span>
-        @if(isNotValidField('name')){
+        @if(isNotValidField('email')){
             <span class="form-text invalid-feedback">
                 * Debe ser un email válido
             </span>
@@ -46,7 +46,7 @@
                formControlName="password"
                >
         <span class="focus-input100"></span>
-        @if(isNotValidField('name')){
+        @if(isNotValidField('password')){
             <span class="form-text invalid-feedback">
                 * La contraseña debe tener al menos 6 caracteres
             </span>
@@ -61,7 +61,7 @@
                formControlName="password2"
                >
         <span class="focus-input100"></span>
-        @if(isNotValidField('name')){
+        @if(myForm.hasError('notEqual') && myForm.get('password2')?.touched){
             <span class="form-text invalid-feedback">
                 * Las contraseñas deben ser iguales
             </span>

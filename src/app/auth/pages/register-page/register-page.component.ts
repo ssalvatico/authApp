@@ -18,7 +18,7 @@ export class RegisterPageComponent {
   private validatorService = inject(ValidatorService);
 
   public myForm = this.fb.group({
-    name: ['',[Validators.required],[]],
+    name: ['',[Validators.required, Validators.pattern(/\S/)],[]],
     email: ['',[Validators.required, Validators.pattern(this.validatorService.emailPattern)],[]],
     password: ['',[Validators.required, Validators.minLength(6)],[]],
     password2: ['',[Validators.required],[]],
@@ -29,11 +29,12 @@ export class RegisterPageComponent {
   })
 
   isNotValidField( field:string ){
-    return this.validatorService.isNotValidField(this.myForm, field);
+    const control = this.myForm.get(field);
+    return control?.invalid && control?.touched;
   }
 
   onSave(){
-    console.log(this.myForm.errors);
-    this.myForm.markAllAsTouched()
+    this.myForm.markAllAsTouched();
+    console.log( this.myForm.value );
   }
 }
