@@ -4,6 +4,7 @@ import { ValidatorService } from '../../services/validator.service';
 import { AuthService } from '../../services/auth.service';
 
 import Swal from 'sweetalert2';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-login-page',
@@ -18,19 +19,20 @@ import Swal from 'sweetalert2';
 export class LoginPageComponent {
 
   private fb = inject( FormBuilder );
-  private validatorService = inject(ValidatorService);
+  private validatorService = inject( ValidatorService );
   private authService = inject( AuthService );
+  private router = inject( Router );
 
   public myForm: FormGroup = this.fb.group({
-    email: ['',[Validators.required, Validators.pattern(this.validatorService.emailPattern)],[]],
-    password: ['',[Validators.required, Validators.minLength(6)],[]], //! Intentar que los validadores del formulario sean los mismos que el backend
+    email: ['ssantiago@google.com',[Validators.required, Validators.pattern(this.validatorService.emailPattern)],[]],
+    password: ['1234567',[Validators.required, Validators.minLength(6)],[]], //! Intentar que los validadores del formulario sean los mismos que el backend
   })
 
   login(){
     const {email, password} = this.myForm.value;
     this.authService.login(email, password)
       .subscribe({
-        next: () => console.log('ta bien'),
+        next: () => this.router.navigateByUrl('/dashboard'),
         error: (message) => {
           Swal.fire('Error', message, 'error');
         }
