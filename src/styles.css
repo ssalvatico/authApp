@@ -3,22 +3,22 @@
 
 @font-face {
   font-family: Poppins-Regular;
-  src: url('./assets/fonts/poppins/Poppins-Regular.ttf');
+  src: url('/public/fonts/poppins/Poppins-Regular.ttf');
 }
 
 @font-face {
   font-family: Poppins-Medium;
-  src: url('./assets/fonts/poppins/Poppins-Medium.ttf');
+  src: url('/public/fonts/poppins/Poppins-Medium.ttf');
 }
 
 @font-face {
   font-family: Poppins-Bold;
-  src: url('./assets/fonts/poppins/Poppins-Bold.ttf');
+  src: url('/public/fonts/poppins/Poppins-Bold.ttf');
 }
 
 @font-face {
   font-family: Poppins-SemiBold;
-  src: url('./assets/fonts/poppins/Poppins-SemiBold.ttf');
+  src: url('/public/fonts/poppins/Poppins-SemiBold.ttf');
 }
 
 
@@ -173,6 +173,20 @@ button:hover {
   line-height: 1.2;
   text-align: center;
 }
+
+.form-text {
+  display: block;
+  margin-top: 7px;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.invalid-feedback {
+  font-size: 0.82rem;
+  margin-top: 6px;
+  color: #ea4335;
+}
+
 
 
 
