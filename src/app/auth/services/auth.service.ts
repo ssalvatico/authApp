@@ -1,7 +1,7 @@
 import { computed, inject, Injectable, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { env } from '../../../environments/environment';
-import { map, Observable, of, tap } from 'rxjs';
+import { catchError, map, Observable, of, tap, throwError } from 'rxjs';
 import { User, AuthStatus, LoginResponse } from '../interfaces';
 
 @Injectable({providedIn: 'root'})
@@ -25,10 +25,9 @@ export class AuthService {
                     this._currentUser.set(user);
                     this._authStatus.set(AuthStatus.authenticated);
                     cookieStore.set('token', token);
-                    
-                    console.log({user, token});
                 }),
-                map( () => true )
+                map( () => true ),
+                catchError( err => throwError( () => err.error.message ) ),
             )
 
         return of(true);

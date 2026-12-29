@@ -3,6 +3,8 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ValidatorService } from '../../services/validator.service';
 import { AuthService } from '../../services/auth.service';
 
+import Swal from 'sweetalert2';
+
 @Component({
   selector: 'app-login-page',
   standalone: false,
@@ -27,8 +29,11 @@ export class LoginPageComponent {
   login(){
     const {email, password} = this.myForm.value;
     this.authService.login(email, password)
-      .subscribe( success => {
-        console.log(success);
+      .subscribe({
+        next: () => console.log('ta bien'),
+        error: (message) => {
+          Swal.fire('Error', message, 'error');
+        }
       })
   }
   
