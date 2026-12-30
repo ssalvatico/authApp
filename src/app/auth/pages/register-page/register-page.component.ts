@@ -1,6 +1,9 @@
 import { Component, inject } from '@angular/core';
-import { FormBuilder, Validators } from '@angular/forms';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ValidatorService } from '../../services/validator.service';
+import { AuthService } from '../../services/auth.service';
+import { Router } from '@angular/router';
+import Swal from 'sweetalert2';
 
 @Component({
   selector: 'app-register-page',
@@ -16,8 +19,10 @@ export class RegisterPageComponent {
 
   private fb = inject( FormBuilder );
   private validatorService = inject(ValidatorService);
+  private authService = inject( AuthService );
+  private router = inject( Router );
 
-  public myForm = this.fb.group({
+  public myForm:FormGroup = this.fb.group({
     name: ['',[Validators.required, Validators.pattern(/\S/)],[]],
     email: ['',[Validators.required, Validators.pattern(this.validatorService.emailPattern)],[]],
     password: ['',[Validators.required, Validators.minLength(6)],[]],
@@ -33,8 +38,14 @@ export class RegisterPageComponent {
     return control?.invalid && control?.touched;
   }
 
-  onSave(){
-    this.myForm.markAllAsTouched();
-    console.log( this.myForm.value );
+  register(){
+    const {name, password, email, ...rest} = this.myForm.value;
+    this.authService.register(name, email, password)
+      .subscribe({
+        next: () => this.router.navigateByUrl('/auth/login'),
+        error: (message) => {
+          Swal.fire('Error', message,'error');
+        }
+      });
   }
 }

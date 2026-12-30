@@ -24,8 +24,8 @@ export class LoginPageComponent {
   private router = inject( Router );
 
   public myForm: FormGroup = this.fb.group({
-    email: ['ssantiago@google.com',[Validators.required, Validators.pattern(this.validatorService.emailPattern)],[]],
-    password: ['1234567',[Validators.required, Validators.minLength(6)],[]], //! Intentar que los validadores del formulario sean los mismos que el backend
+    email: ['',[Validators.required, Validators.pattern(this.validatorService.emailPattern)],[]],
+    password: ['',[Validators.required, Validators.minLength(6)],[]], //! Intentar que los validadores del formulario sean los mismos que el backend
   })
 
   login(){
@@ -36,8 +36,6 @@ export class LoginPageComponent {
         error: (message) => {
           Swal.fire('Error', message, 'error');
         }
-      })
+      });
   }
-  
-  
 }

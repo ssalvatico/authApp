@@ -1,7 +1,7 @@
 <form class="login100-form"
       autocomplete="off"
       [formGroup]="myForm"
-      (ngSubmit)="onSave()"
+      (ngSubmit)="register()"
       >
 
     <span class="login100-form-title p-b-49">
@@ -75,8 +75,9 @@
             <div class="login100-form-bgbtn"></div>
             <button class="login100-form-btn"
                     type="submit"
+                    [disabled]="myForm.invalid"
                     >
-                Registrarse
+                Register
             </button>
         </div>
     </div>

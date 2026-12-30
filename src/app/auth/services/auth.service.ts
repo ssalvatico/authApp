@@ -1,7 +1,7 @@
 import { computed, inject, Injectable, signal } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { env } from '../../../environments/environment';
-import { catchError, from, map, Observable, of, switchMap, tap, throwError } from 'rxjs';
+import { catchError, from, map, Observable, of, switchMap, throwError } from 'rxjs';
 import { User, AuthStatus, LoginResponse, CheckTokenResponse } from '../interfaces';
 
 @Injectable({providedIn: 'root'})
@@ -24,6 +24,17 @@ export class AuthService {
         this._authStatus.set(AuthStatus.authenticated);
         this.storeToCookies('token', token);
         return true;
+    }
+
+    register(name:string, email:string, password:string): Observable<boolean>{
+        const url = `${this.baseUrl}/auth/register`;
+        const body = {name, email, password};
+
+        return this.httpClient.post<User>( url, body )
+            .pipe(
+                map( () => true ),
+                catchError( err => throwError( () => err.error.message ) ),
+            )
     }
 
     login(email:string, password:string): Observable<boolean> {
