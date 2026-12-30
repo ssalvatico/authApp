@@ -5,7 +5,7 @@ import { DashboardRoutingModule } from './dashboard-routing.module';
 import { DashboardLayoutComponent } from './layouts/dashboardLayout/dashboardLayout.component';
 
 @NgModule({
-  declarations: [DashboardLayoutComponent],
-  imports: [CommonModule, DashboardRoutingModule],
+    declarations: [DashboardLayoutComponent],
+    imports: [CommonModule, DashboardRoutingModule],
 })
 export class DashboardModule {}

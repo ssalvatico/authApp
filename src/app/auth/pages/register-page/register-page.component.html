@@ -49,6 +49,7 @@
         <label class="field-label" for="password2">Confirmar contraseña</label>
         <input id="password2"
                class="field-input"
+               [class.is-invalid]="myForm.hasError('notEqual') && myForm.get('password2')?.touched"
                type="password"
                placeholder="Repita su contraseña"
                formControlName="password2"

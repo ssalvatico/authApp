@@ -101,7 +101,8 @@ body {
   box-shadow: 0 0 0 3px rgba(18, 53, 36, 0.15);
 }
 
-.field-input.ng-invalid.ng-touched {
+.field-input.ng-invalid.ng-touched,
+.field-input.is-invalid {
   border-color: var(--error);
 }
 

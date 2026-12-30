@@ -3,15 +3,15 @@ import { RouterModule, Routes } from '@angular/router';
 import { DashboardLayoutComponent } from './layouts/dashboardLayout/dashboardLayout.component';
 
 const routes: Routes = [
-  {
-    path: '',
-    component: DashboardLayoutComponent,
-    // children: [],
-  }
+    {
+        path: '',
+        component: DashboardLayoutComponent,
+        // children: [],
+    }
 ];
 
 @NgModule({
-  imports: [RouterModule.forChild(routes)],
-  exports: [RouterModule],
+    imports: [RouterModule.forChild(routes)],
+    exports: [RouterModule],
 })
 export class DashboardRoutingModule {}

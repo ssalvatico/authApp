@@ -5,17 +5,17 @@ import { App } from './app.component';
 import { provideHttpClient } from '@angular/common/http';
 
 @NgModule({
-  declarations: [
-    App
-  ],
-  imports: [
-    BrowserModule,
-    AppRoutingModule
-  ],
-  providers: [
-    provideBrowserGlobalErrorListeners(),
-    provideHttpClient(),
-  ],
-  bootstrap: [App]
+    declarations: [
+        App
+    ],
+    imports: [
+        BrowserModule,
+        AppRoutingModule
+    ],
+    providers: [
+        provideBrowserGlobalErrorListeners(),
+        provideHttpClient(),
+    ],
+    bootstrap: [App]
 })
 export class AppModule { }
