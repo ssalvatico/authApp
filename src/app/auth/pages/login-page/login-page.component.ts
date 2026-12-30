@@ -3,7 +3,7 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ValidatorService } from '../../services/validator.service';
 import { AuthService } from '../../services/auth.service';
 
-import Swal from 'sweetalert2';
+import { AlertPopup } from '../../alert-popup';
 import { Router } from '@angular/router';
 
 @Component({
@@ -34,7 +34,7 @@ export class LoginPageComponent {
       .subscribe({
         next: () => this.router.navigateByUrl('/dashboard'),
         error: (message) => {
-          Swal.fire('Error', message, 'error');
+          AlertPopup.fire('Error', message, 'error');
         }
       });
   }
