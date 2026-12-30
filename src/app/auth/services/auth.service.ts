@@ -1,7 +1,7 @@
 import { computed, inject, Injectable, signal } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { env } from '../../../environments/environment';
-import { catchError, map, Observable, of, tap, throwError } from 'rxjs';
+import { catchError, from, map, Observable, of, switchMap, tap, throwError } from 'rxjs';
 import { User, AuthStatus, LoginResponse, CheckTokenResponse } from '../interfaces';
 
 @Injectable({providedIn: 'root'})
@@ -15,43 +15,69 @@ export class AuthService {
     public currentUser = computed( () => this._currentUser() );
     public authStatus = computed( () => this._authStatus() );
 
+    constructor(){
+        this.checkAuthStatus().subscribe();
+    }
+
+    private setAuthentication(user:User, token:string): boolean {
+        this._currentUser.set(user);
+        this._authStatus.set(AuthStatus.authenticated);
+        this.storeToCookies('token', token);
+        return true;
+    }
+
     login(email:string, password:string): Observable<boolean> {
         const url = `${this.baseUrl}/auth/login`;
         const body = { email, password };
 
         return this.httpClient.post<LoginResponse>( url, body )
             .pipe(
-                tap( ({user, token}) => {
-                    this._currentUser.set(user);
-                    this._authStatus.set(AuthStatus.authenticated);
-                    cookieStore.set('token', token);
-                }),
-                map( () => true ),
+                map( ({user, token}) => this.setAuthentication(user, token) ),
                 catchError( err => throwError( () => err.error.message ) ),
             )
     }
 
+    logout(){
+        this._authStatus.set(AuthStatus.notAuthenticated);
+        this._currentUser.set(null);
+        this.deleteFromCookies('token');
+    }
+
     checkAuthStatus(): Observable<boolean> {
         const url = `${this.baseUrl}/auth/check-token`;
-        const token = cookieStore.get('token');
-        if(!token) return of(false);
-
-        const headers = new HttpHeaders()
-            .set('Authorization', `Bearer ${token}`);
-        
-        return this.httpClient.get<CheckTokenResponse>(url, {headers})
+        return from(this.loadFromCookies('token'))
             .pipe(
-                map(({user,token}) => {
-                    this._currentUser.set(user);
-                    this._authStatus.set(AuthStatus.authenticated);
-                    cookieStore.set('token', token);
+                switchMap( token => {
+                    if (!token) {
+                        this._authStatus.set(AuthStatus.notAuthenticated);
+                        return of(false);
+                    }
+                    const headers = new HttpHeaders()
+                        .set('Authorization', `Bearer ${token}`);
 
-                    return true;
-                }),
-                catchError(() => {
-                    this._authStatus.set(AuthStatus.notAuthenticated);
-                    return of(false);
+                    return this.httpClient.get<CheckTokenResponse>(url, { headers })
+                        .pipe(
+                            map( ({ user, token }) => this.setAuthentication(user, token) ),
+                            catchError(() => {
+                                this._authStatus.set(AuthStatus.notAuthenticated);
+                                return of(false);
+                            })
+                        );
                 })
-            )
+            );
+    }
+
+
+    storeToCookies(key:string, value:string){
+        cookieStore.set(key, value);
+    }
+
+    async loadFromCookies(key:string){
+        const cookie = await cookieStore.get(key);
+        return cookie?.value ?? null;
+    }
+
+    async deleteFromCookies(key:string){
+        await cookieStore.delete(key);
     }
 }

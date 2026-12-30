@@ -1,5 +1,25 @@
 <h1>Dashboard</h1>
 <hr>
 
+<button
+    style="background-color: chartreuse;
+           padding: 10px;
+           margin: 5px;
+           border-radius: 7px;"
+    routerLink="/auth/login"
+    > Ir a login
+</button>
+
+
 <h3>User</h3>
 <pre>{{ user() | json }}</pre>
+
+
+<button
+    style="background-color:#bb212e;
+           padding: 10px;
+           margin: 5px;
+           border-radius: 7px;"
+    (click)="onLogOut()"
+    > Cerrar sesión
+</button>
