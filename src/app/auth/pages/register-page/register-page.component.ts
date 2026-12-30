@@ -39,7 +39,11 @@ export class RegisterPageComponent {
   }
 
   register(){
-    const {name, password, email, ...rest} = this.myForm.value;
+    if (this.myForm.invalid) {
+      this.myForm.markAllAsTouched();
+      return;
+    }
+    const {name, password, email} = this.myForm.value;
     this.authService.register(name, email, password)
       .subscribe({
         next: () => this.router.navigateByUrl('/auth/login'),

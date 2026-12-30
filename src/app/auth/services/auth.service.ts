@@ -33,7 +33,7 @@ export class AuthService {
         return this.httpClient.post<User>( url, body )
             .pipe(
                 map( () => true ),
-                catchError( err => throwError( () => err.error.message ) ),
+                catchError( err => throwError( () => err.error?.message ?? 'No se pudo conectar con el servidor' ) ),
             )
     }
 
@@ -44,7 +44,7 @@ export class AuthService {
         return this.httpClient.post<LoginResponse>( url, body )
             .pipe(
                 map( ({user, token}) => this.setAuthentication(user, token) ),
-                catchError( err => throwError( () => err.error.message ) ),
+                catchError( err => throwError( () => err.error?.message ?? 'No se pudo conectar con el servidor' ) ),
             )
     }
 
